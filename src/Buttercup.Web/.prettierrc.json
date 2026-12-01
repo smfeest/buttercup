@@ -1,3 +1,11 @@
 {
+  "overrides": [
+    {
+      "files": ".parcelrc",
+      "options": {
+        "parser": "json"
+      }
+    }
+  ],
   "singleQuote": true
 }

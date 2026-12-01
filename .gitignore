@@ -1,9 +1,11 @@
+.parcel-cache/
 bin/
 coverage/
 node_modules/
 obj/
 sprites/
 TestResults/
+**/assets/fonts
 **/assets/scripts
 **/assets/styles
 mono_crash.*
