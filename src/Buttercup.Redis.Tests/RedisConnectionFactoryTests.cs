@@ -26,7 +26,7 @@ public sealed class RedisConnectionFactoryTests
         var connection = await connectionFactory.NewConnection();
 
         Assert.Equal(
-            ConfigurationOptions.Parse(options.ConnectionString).ToString(),
+            ConfigurationOptions.Parse(options.ConnectionString).ToString(includePassword: false),
             connection.Configuration);
 
         Assert.True(fakeLoggerProvider.Collector.Count > 0);
