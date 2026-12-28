@@ -10,11 +10,11 @@
   <ItemGroup>
     <PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore" Version="1.6.0" />
     <PackageReference Include="Bugsnag.AspNet.Core" Version="4.1.1" />
-    <PackageReference Include="HotChocolate.AspNetCore" Version="16.6.8" />
-    <PackageReference Include="HotChocolate.AspNetCore.Authorization" Version="16.6.8" />
-    <PackageReference Include="HotChocolate.Data" Version="16.6.8" />
-    <PackageReference Include="HotChocolate.Data.EntityFramework" Version="16.6.8" />
-    <PackageReference Include="HotChocolate.Types.Analyzers" Version="16.6.8">
+    <PackageReference Include="HotChocolate.AspNetCore" Version="16.8.3" />
+    <PackageReference Include="HotChocolate.AspNetCore.Authorization" Version="16.8.3" />
+    <PackageReference Include="HotChocolate.Data" Version="16.8.3" />
+    <PackageReference Include="HotChocolate.Data.EntityFramework" Version="16.8.3" />
+    <PackageReference Include="HotChocolate.Types.Analyzers" Version="16.8.3">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
