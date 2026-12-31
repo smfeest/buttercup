@@ -23,6 +23,11 @@ export default defineConfig(
     },
   },
   {
-    ignores: ['coverage/*', 'node_modules/*', 'wwwroot', '.stylelintrc.js'],
+    ignores: [
+      'coverage/',
+      'node_modules/',
+      'src/Buttercup.Web/wwwroot/',
+      '.stylelintrc.js',
+    ],
   },
 );

@@ -41,7 +41,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `dotnet run --urls ${baseURL} ${
+    command: `dotnet run --project ./src/Buttercup.Web --urls ${baseURL} ${
       process.env.CI ? '--configuration Release --no-build' : ''
     }`,
     url: baseURL,

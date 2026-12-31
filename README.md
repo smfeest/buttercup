@@ -44,15 +44,11 @@
 
 ## Running the app
 
-1.  Change to the web project directory:
-
-        cd src/Buttercup.Web
-
-2.  Install node dependencies:
+1.  Install node dependencies:
 
         npm install
 
-3.  Build all development and production assets once:
+2.  Build all development and production assets once:
 
         npx gulp
 
@@ -60,11 +56,11 @@
 
         npx gulp watch
 
-4.  Run the app:
+3.  Run the app:
 
-        dotnet run
+        dotnet run --project src/Buttercup.Web
 
-5.  Navigate to https://localhost:5000 and sign in using email 'dev@example.com' and password
+4.  Navigate to https://localhost:5000 and sign in using email 'dev@example.com' and password
     'dev-pass'
 
 ## Running tests
@@ -77,15 +73,11 @@
 
 ### Jest tests
 
-1.  Change to the web project directory:
-
-        cd src/Buttercup.Web
-
-2.  Install node dependencies:
+1.  Install node dependencies:
 
         npm install
 
-3.  Run all tests once:
+2.  Run all tests once:
 
         npx jest
 
@@ -95,19 +87,15 @@
 
 ### Playwright end-to-end tests
 
-1.  Change to the web project directory:
-
-        cd src/Buttercup.Web
-
-2.  Install node dependencies:
+1.  Install node dependencies:
 
         npm install
 
-3.  Build frontend assets:
+2.  Build frontend assets:
 
         npx gulp
 
-4.  Run all tests once:
+3.  Run all tests once:
 
         npx playwright test
 
@@ -125,7 +113,6 @@
 
 - To generate and open the TypeScript coverage report:
 
-      cd src/Buttercup.Web
       npx jest --coverage
       open coverage/lcov-report/index.html
 
@@ -133,13 +120,11 @@
 
 - To lint scripts:
 
-      cd src/Buttercup.Web
       npx eslint .
 
 - To lint styles:
 
-      cd src/Buttercup.Web
-      npx stylelint styles/
+      npx stylelint src/Buttercup.Web/styles/
 
 ## Database migrations
 
