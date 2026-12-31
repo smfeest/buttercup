@@ -11,7 +11,6 @@ jobs:
       contents: read
     env:
       ConnectionStrings__AppDb: Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=buttercup_app
-      WEB_PROJECT_PATH: src/Buttercup.Web
     services:
       mailpit:
         image: axllent/mailpit
@@ -45,28 +44,24 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version-file: ${{env.WEB_PROJECT_PATH}}/.nvmrc
+          node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: ${{env.WEB_PROJECT_PATH}}/package-lock.json
       - name: Set SHORT_COMMIT_SHA
         run: echo "SHORT_COMMIT_SHA=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
       - name: Restore .NET tools
         run: dotnet tool restore
       - name: Restore Node.js dependencies
         run: npm ci --strict-allow-scripts
-        working-directory: ${{env.WEB_PROJECT_PATH}}
       - name: Build .NET solution
         run: dotnet build --configuration Release /WarnAsError
       - name: Build assets
         run: npx --no gulp build
-        working-directory: ${{env.WEB_PROJECT_PATH}}
       - name: Run .NET tests
         env:
           BUTTERCUP_TEST_DB_SERVER_CONNECTION_STRING: Host=localhost;Port=5432;Username=postgres;Password=postgres;
         run: dotnet test --no-build --configuration Release --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml
       - name: Run Jest tests
         run: npx --no -- jest --coverage
-        working-directory: ${{env.WEB_PROJECT_PATH}}
       - name: Upload reports to Codecov
         if: (github.actor != 'dependabot[bot]')
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
@@ -75,28 +70,23 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: Install Playwright browsers
         run: npx --no playwright install --with-deps
-        working-directory: ${{env.WEB_PROJECT_PATH}}
       - name: Run Playwright tests
         run: npx --no playwright test
-        working-directory: ${{env.WEB_PROJECT_PATH}}
         env:
           CreateDatabaseOnStartup: true
       - name: Upload Playwright test results
-        if: "!cancelled()"
+        if: '!cancelled()'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: playwright-results
-          path: ${{env.WEB_PROJECT_PATH}}/.playwright/results
+          path: .playwright/results
           if-no-files-found: ignore
       - name: Check formatting
         run: npx --no -- prettier -c .
-        working-directory: ${{env.WEB_PROJECT_PATH}}
       - name: Lint scripts
         run: npx --no eslint .
-        working-directory: ${{env.WEB_PROJECT_PATH}}
       - name: Lint styles
-        run: npx --no -- stylelint --max-warnings 0 styles/
-        working-directory: ${{env.WEB_PROJECT_PATH}}
+        run: npx --no -- stylelint --max-warnings 0 src/Buttercup.Web/styles/
   semgrep:
     name: Semgrep analysis
     runs-on: ubuntu-24.04

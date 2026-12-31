@@ -8,3 +8,8 @@ TestResults/
 **/assets/styles
 mono_crash.*
 
+# Playwright
+blob-report/
+.playwright/
+playwright/.cache/
+playwright-report/

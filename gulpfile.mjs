@@ -12,9 +12,11 @@ import webpackStream from 'webpack-stream';
 const { dest, parallel, series, src, watch } = gulp;
 
 const paths = {};
-paths.scripts = 'scripts';
-paths.styles = 'styles';
-paths.assets = 'wwwroot/assets';
+paths.webProject = 'src/Buttercup.Web';
+paths.icons = `${paths.webProject}/icons`;
+paths.scripts = `${paths.webProject}/scripts`;
+paths.styles = `${paths.webProject}/styles`;
+paths.assets = `${paths.webProject}/wwwroot/assets`;
 paths.scriptAssets = `${paths.assets}/scripts`;
 paths.styleAssets = `${paths.assets}/styles`;
 
@@ -45,14 +47,16 @@ const buildSprite = async (spiteName, icons) => {
 
   const sprite = `<svg xmlns="http://www.w3.org/2000/svg">\n${symbols.join('\n')}\n</svg>`;
 
-  const tempFile = `icons/sprites/${spiteName}.${pid}.tmp`;
+  const tempFile = `${paths.icons}/sprites/${spiteName}.${pid}.tmp`;
   await fs.writeFile(tempFile, sprite);
-  await fs.rename(tempFile, `icons/sprites/${spiteName}.svg`);
+  await fs.rename(tempFile, `${paths.icons}/sprites/${spiteName}.svg`);
 };
 
 const buildIcons = async () => {
-  const sprites = JSON.parse(await fs.readFile('icons/sprites.json', 'utf-8'));
-  await fs.mkdir('icons/sprites', { recursive: true });
+  const sprites = JSON.parse(
+    await fs.readFile(`${paths.icons}/sprites.json`, 'utf-8'),
+  );
+  await fs.mkdir(`${paths.icons}/sprites`, { recursive: true });
   await Promise.all(
     Object.entries(sprites).map(([name, icons]) => buildSprite(name, icons)),
   );
@@ -78,12 +82,13 @@ const buildStyles = () =>
 
 const clean = () =>
   deleteAsync([
-    'icons/sprites',
+    `${paths.icons}/sprites`,
     `${paths.scriptAssets}/**/*`,
     `${paths.styleAssets}/**/*`,
   ]);
 
-const watchIconsAfterBuild = () => watch('icons/sprites.json', buildIcons);
+const watchIconsAfterBuild = () =>
+  watch(`${paths.icons}/sprites.json`, buildIcons);
 
 const watchIcons = series(buildIcons, watchIconsAfterBuild);
 

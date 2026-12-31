@@ -7,7 +7,6 @@ jobs:
     env:
       REGISTRY: ghcr.io
       IMAGE_NAME: ${{ github.repository }}
-      WEB_PROJECT_PATH: src/Buttercup.Web
     permissions:
       contents: read
       attestations: write
@@ -26,24 +25,20 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: ${{env.WEB_PROJECT_PATH}}/package-lock.json
       - name: Restore Node.js dependencies
         run: npm ci --strict-allow-scripts
-        working-directory: ${{env.WEB_PROJECT_PATH}}
       - name: Build assets
         run: npx --no gulp build
-        working-directory: ${{env.WEB_PROJECT_PATH}}
       - name: Build architecture-specific images
         run: |
-          dotnet publish Buttercup.Web.csproj \
+          dotnet publish src/Buttercup.Web \
             -t PublishContainer \
             -p ContainerFamily=noble-chiseled-extra \
             -p ContainerRepository=$IMAGE_NAME \
             -p RuntimeIdentifiers='"linux-x64;linux-arm64"' \
             -p LocalRegistry=Podman
-        working-directory: ${{env.WEB_PROJECT_PATH}}
       - name: Build multi-architecture image
         run: |
           podman manifest create $IMAGE_NAME:latest
