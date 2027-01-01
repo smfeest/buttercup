@@ -50,11 +50,11 @@
 
 2.  Build all development and production assets once:
 
-        npx gulp
+        npm run build
 
     Or build only development assets and watch for changes:
 
-        npx gulp watch
+        npm run watch
 
 3.  Run the app:
 
@@ -93,7 +93,7 @@
 
 2.  Build frontend assets:
 
-        npx gulp
+        npm run build
 
 3.  Run all tests once:
 

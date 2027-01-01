@@ -36,7 +36,10 @@
     "lucide-static": "^1.97.0",
     "normalize.css": "^8.0.1"
   },
-  "scripts": {},
+  "scripts": {
+    "build": "npx -no gulp build",
+    "watch": "npx -no gulp watch"
+  },
   "allowScripts": {
     "unrs-resolver@1.12.2": true,
     "@parcel/watcher@2.6.0": true

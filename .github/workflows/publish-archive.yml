@@ -27,7 +27,7 @@ jobs:
       - name: Restore Node.js dependencies
         run: npm ci --strict-allow-scripts
       - name: Build assets
-        run: npx --no gulp build
+        run: npm run build
       - name: Publish web app
         run: dotnet publish src/Buttercup.Web --output publish-output
       - name: Upload

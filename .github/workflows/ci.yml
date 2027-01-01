@@ -54,7 +54,7 @@ jobs:
       - name: Build .NET solution
         run: dotnet build --configuration Release /WarnAsError
       - name: Build assets
-        run: npx --no gulp build
+        run: npm run build
       - name: Run .NET tests
         env:
           BUTTERCUP_TEST_DB_SERVER_CONNECTION_STRING: Host=localhost;Port=5432;Username=postgres;Password=postgres;
