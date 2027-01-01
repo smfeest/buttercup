@@ -37,8 +37,9 @@
     "normalize.css": "^8.0.1"
   },
   "scripts": {
-    "build": "npx -no gulp build",
-    "watch": "npx -no gulp watch"
+    "build": "npm run buildIcons && npx -no gulp build",
+    "buildIcons": "node scripts/build-icons.mjs",
+    "watch": "npm run buildIcons && npx -no gulp watch"
   },
   "allowScripts": {
     "unrs-resolver@1.12.2": true,
