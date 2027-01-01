@@ -1,6 +1,5 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import PopoverMenu, { Options } from './popover-menu';
-
-import { jest } from '@jest/globals';
 
 describe('PopoverMenu', () => {
   let fixture: HTMLElement;
@@ -38,7 +37,7 @@ describe('PopoverMenu', () => {
   const triggerClick = (target: HTMLElement) => {
     const event = new MouseEvent('click', { bubbles: true });
 
-    jest.spyOn(event, 'preventDefault');
+    vi.spyOn(event, 'preventDefault');
 
     target.dispatchEvent(event);
 
@@ -51,7 +50,7 @@ describe('PopoverMenu', () => {
       bubbles: true,
       ...properties,
     });
-    jest.spyOn(event, 'preventDefault');
+    vi.spyOn(event, 'preventDefault');
 
     document.activeElement!.dispatchEvent(event);
 

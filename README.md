@@ -71,7 +71,7 @@
 
       dotnet test
 
-### Jest tests
+### Vitest tests
 
 1.  Install node dependencies:
 
@@ -79,11 +79,11 @@
 
 2.  Run all tests once:
 
-        npx jest
+        npx vitest run
 
     Or run tests for changed files in watch mode:
 
-        npx jest --watch
+        npx vitest
 
 ### Playwright end-to-end tests
 
@@ -113,8 +113,8 @@
 
 - To generate and open the TypeScript coverage report:
 
-      npx jest --coverage
-      open coverage/lcov-report/index.html
+      npx vitest run --coverage
+      open coverage/index.html
 
 ## Linting
 
